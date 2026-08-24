@@ -32,13 +32,14 @@ Investigate a series of failed Windows authentication attempts and determine:
 
 I opened Windows Event Viewer and navigated to **Windows Logs > Security** to review authentication-related events recorded by the Windows operating system.
 
-![Windows Security Event Log](images/01-security-event-log.png)
+![Windows Security Event Log](images/01-security-event-log.PNG)
+
 
 ### 2. Identified Failed Logon Events
 
 I filtered the Security log for **Event ID 4625**, which represents a failed Windows logon. The filtered results showed multiple failed authentication events for investigation.
 
-![Failed Logon Events](images/02-failed-logon-events.png)
+![Failed Logon Events](images/02-failed-logon-events.PNG)
 
 ### 3. Analyzed a Failed Logon Event
 
@@ -64,7 +65,7 @@ The failed attempts occurred at:
 
 Five failures occurring in a short period created a pattern worth investigating. However, the number of failed attempts alone was not enough to conclude that the activity was malicious.
 
-![Failed Login Timeline](images/04-failed-login-timeline.png)
+![Failed Login Timeline](images/04-failed-login-timeline.PNG)
 
 ### 5. Correlated the Failures With a Successful Logon
 
@@ -81,9 +82,9 @@ Key findings:
 
 The matching account, logon type, and local source provided additional context for evaluating the failed authentication activity.
 
-![Successful Logon Account](images/05a-successful-logon-account.png)
+![Successful Logon Account](images/05a-successful-logon-account.PNG)
 
-![Successful Logon Network Information](images/05b-successful-logon-network.png)
+![Successful Logon Network Information](images/05b-successful-logon-network.PNG)
 
 ## Analysis
 
@@ -98,7 +99,7 @@ The evidence was more consistent with repeated incorrect password attempts at th
 
 The Logon Type 2 value indicated an interactive logon attempt, meaning the authentication attempt occurred locally at the Windows computer. The source address `127.0.0.1` also indicated the local host.
 
-![Event 4625 Investigation](images/03-event-4625-investigation.png)
+![Event 4625 Investigation](images/03-event-4625-details.PNG)
 
 ## Conclusion
 
